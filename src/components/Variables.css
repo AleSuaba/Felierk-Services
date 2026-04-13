@@ -1,0 +1,13 @@
+:root {
+  --primary: #27c2f3;
+  --accent: #8b3dff;
+  --secondary: #0f172a;
+  --dark: #081120;
+  --light: #ffffff;
+  --gray: #f4f7fb;
+  --gray-soft: #eaf0f7;
+  --text: #1e293b;
+  --text-soft: #64748b;
+  --gradient: linear-gradient(90deg, #27c2f3 0%, #8b3dff 100%);
+  --shadow: 0 10px 30px rgba(15, 23, 42, 0.12);
+}

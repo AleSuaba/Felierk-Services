@@ -1,0 +1,183 @@
+.header {
+  width: 100%;
+  background-color: rgba(0, 0, 0, 0.96);
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 3000;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+}
+
+.header-container {
+  width: 92%;
+  max-width: 1280px;
+  margin: 0 auto;
+  min-height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* 🔥 LOGO MEJOR AJUSTADO */
+.logo-container {
+  display: flex;
+  align-items: center;
+}
+
+.logo-image {
+  height: 40px; /* 🔥 tamaño ideal */
+  width: auto;
+  object-fit: contain;
+  display: block;
+  filter: brightness(1.05);
+  transition: transform 0.3s ease;
+}
+
+.logo-container:hover .logo-image {
+  transform: scale(1.05);
+}
+
+/* NAV */
+.nav {
+  display: flex;
+  gap: 24px;
+}
+
+.nav a {
+  color: #ffffff;
+  font-size: 0.92rem;
+  font-weight: 600;
+  position: relative;
+}
+
+/* LINEA ANIMADA */
+.nav a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 0;
+  height: 2px;
+  background: #27c2f3;
+  transition: width 0.3s ease;
+}
+
+.nav a:hover::after {
+  width: 100%;
+}
+
+.nav a:hover {
+  color: #27c2f3;
+}
+
+/* BOTÓN */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.header-btn {
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #ffffff;
+  background-color: #27c2f3;
+  transition: all 0.3s ease;
+}
+
+.header-btn:hover {
+  background-color: #1da9d4;
+}
+
+/* HAMBURGUESA */
+.hamburger {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  background:  #27c2f3;;
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+}
+
+.hamburger span {
+  width: 18px;
+  height: 2px;
+  background-color: #ffffff;
+}
+
+/* MOBILE */
+.mobile-menu {
+  position: fixed;
+  top: 60px;
+  left: 0;
+  width: 100%;
+  background: #000;
+  display: flex;
+  flex-direction: column;
+  padding: 12px;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+}
+
+.mobile-menu.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+.mobile-menu a {
+  color: white;
+  padding: 10px;
+}
+
+.mobile-btn {
+  background-color: #27c2f3;
+  text-align: center;
+}
+
+/* RESPONSIVE */
+@media (max-width: 992px) {
+  .nav,
+  .header-btn {
+    display: none;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+}
+
+@media (max-width: 768px) {
+  .header-container {
+    min-height: 56px;
+  }
+
+  .logo-image {
+    height: 36px;
+  }
+
+  .mobile-menu {
+    top: 56px;
+  }
+}
+
+@media (max-width: 480px) {
+  .header-container {
+    min-height: 52px;
+  }
+
+  .logo-image {
+    height: 32px;
+  }
+
+  .mobile-menu {
+    top: 52px;
+  }
+}

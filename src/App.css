@@ -1,0 +1,18 @@
+.App {
+  width: 100%;
+  overflow-x: hidden;
+  padding-top: 60px; /* 🔥 IGUAL AL HEADER */
+  background-color: #000000;
+}
+
+@media (max-width: 768px) {
+  .App {
+    padding-top: 56px;
+  }
+}
+
+@media (max-width: 480px) {
+  .App {
+    padding-top: 52px;
+  }
+}
