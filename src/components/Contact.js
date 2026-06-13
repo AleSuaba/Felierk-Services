@@ -23,6 +23,23 @@ function Contact() {
     }));
   };
 
+  const getServiceLabel = (value) => {
+    const services = {
+      'desarrollo-web': 'Desarrollo de páginas web / sitios web',
+      'sistemas-operativos': 'Instalación de sistemas operativos',
+      'soporte-remoto': 'Servicio técnico remoto',
+      'automatizacion-excel': 'Automatización de inventarios y puntos de venta',
+      'sistema-tickets': 'Sistema de tickets',
+      procesos: 'Planeación y organización de procesos',
+      presentaciones: 'Diseño de presentaciones profesionales',
+      videovigilancia: 'Instalación de cámaras de videovigilancia',
+      accesos: 'Configuración de accesos y control de usuarios',
+      telefonia: 'Telefonía analógica e IP'
+    };
+
+    return services[value] || value;
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
@@ -38,24 +55,45 @@ function Contact() {
         createdAt: serverTimestamp()
       });
 
-      setStatusMessage('Solicitud enviada correctamente.');
-      setFormData({
-        nombre: '',
-        correo: '',
-        telefono: '',
-        servicio: '',
-        mensaje: ''
-      });
+      const whatsappMessage = `
+Hola, quiero solicitar información sobre un servicio de FELIERK Services.
+
+Nombre: ${formData.nombre}
+Correo: ${formData.correo}
+Teléfono: ${formData.telefono || 'No proporcionado'}
+Servicio de interés: ${getServiceLabel(formData.servicio)}
+Mensaje: ${formData.mensaje}
+      `.trim();
+
+      const whatsappNumber = '524464793067';
+      const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`;
+
+      setStatusMessage('Enviando. Te redirigirá a WhatsApp.');
+
+      setTimeout(() => {
+        window.location.href = whatsappUrl;
+      }, 600);
+
     } catch (error) {
       console.error('Error al guardar en Firebase:', error);
       setStatusMessage('Hubo un error al enviar la solicitud. Intenta de nuevo.');
-    } finally {
       setLoading(false);
     }
   };
 
   return (
     <section className="contact-section" id="contact">
+      {statusMessage && (
+        <div className="contact-toast">
+          <div className="contact-toast-icon">✓</div>
+
+          <div className="contact-toast-content">
+            <span className="contact-toast-title">FELIERK Services</span>
+            <span className="contact-toast-text">{statusMessage}</span>
+          </div>
+        </div>
+      )}
+
       <div className="contact-container">
         <div className="contact-content">
           <div className="contact-info">
@@ -69,20 +107,23 @@ function Contact() {
                 funcional y profesional.
               </p>
 
-              <div className="contact-divider"></div>
-
-              <h3>Modalidad</h3>
-
-              <p>
-                Brindamos atención en línea y en sitio según el tipo de servicio,
-                el alcance del proyecto y las necesidades específicas de cada cliente.
+              <p className="contact-direct-text">
+                Atención inmediata mediante WhatsApp al enviar el formulario.
               </p>
 
-              <ul className="contact-info-list">
-                <li>Atención remota para soporte, automatización y gestión</li>
-                <li>Atención en sitio para instalaciones y configuraciones técnicas</li>
-                <li>Seguimiento personalizado según el servicio solicitado</li>
-              </ul>
+              <div className="contact-divider"></div>
+
+              <div className="contact-data">
+                <p>
+                  <strong>Correo electrónico:</strong>
+                  <span>felierk.services@gmail.com</span>
+                </p>
+
+                <p>
+                  <strong>Teléfono:</strong>
+                  <span>+52 446 479 3067</span>
+                </p>
+              </div>
             </div>
           </div>
 
@@ -142,7 +183,8 @@ function Contact() {
                     <option value="desarrollo-web">Desarrollo de páginas web / sitios web</option>
                     <option value="sistemas-operativos">Instalación de sistemas operativos</option>
                     <option value="soporte-remoto">Servicio técnico remoto</option>
-                    <option value="automatizacion-excel">Automatización de inventarios en Excel</option>
+                    <option value="automatizacion-excel">Automatización de inventarios y puntos de venta</option>
+                    <option value="sistema-tickets">Sistema de tickets</option>
                     <option value="procesos">Planeación y organización de procesos</option>
                     <option value="presentaciones">Diseño de presentaciones profesionales</option>
                     <option value="videovigilancia">Instalación de cámaras de videovigilancia</option>
@@ -169,10 +211,6 @@ function Contact() {
               <button type="submit" className="contact-btn" disabled={loading}>
                 {loading ? 'Enviando...' : 'Enviar solicitud'}
               </button>
-
-              {statusMessage && (
-                <p className="contact-status-message">{statusMessage}</p>
-              )}
             </form>
           </div>
         </div>

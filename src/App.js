@@ -8,6 +8,7 @@ import Services from './components/Services';
 import Areas from './components/Areas';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
+import Coment from './components/Coment';
 
 
 
@@ -18,7 +19,9 @@ function App() {
       <Hero />
       <About />
       <Services />
+      <Coment />
       <Areas />
+      
       <Contact />
       <Footer />
     </div>

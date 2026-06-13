@@ -35,12 +35,14 @@ function Header() {
 
         {/* NAV */}
         <nav className="nav">
-          <a href="#hero">Inicio</a>
-          <a href="#about">Nosotros</a>
-          <a href="#services">Servicios</a>
-          <a href="#areas">Valores</a>
-          <a href="#contact">Contacto</a>
-        </nav>
+  <a href="#hero">Inicio</a>
+  <a href="#about">Nosotros</a>
+  <a href="#services">Servicios</a>
+  <a href="#opiniones">Opiniones</a>
+  <a href="#areas">Valores</a>
+  
+  <a href="#contact">Contacto</a>
+</nav>
 
         {/* ACCIONES */}
         <div className="header-actions">
@@ -61,11 +63,13 @@ function Header() {
 
       {/* MENÚ MOBILE */}
       <div className={`mobile-menu ${menuOpen ? 'show' : ''}`}>
-        <a href="#hero" onClick={closeMenu}>Inicio</a>
-        <a href="#about" onClick={closeMenu}>Nosotros</a>
-        <a href="#services" onClick={closeMenu}>Servicios</a>
-        <a href="#areas" onClick={closeMenu}>Valores</a>
-        <a href="#contact" onClick={closeMenu}>Contacto</a>
+  <a href="#hero" onClick={closeMenu}>Inicio</a>
+  <a href="#about" onClick={closeMenu}>Nosotros</a>
+  <a href="#services" onClick={closeMenu}>Servicios</a>
+  <a href="#opiniones" onClick={closeMenu}>Opiniones</a>
+  <a href="#areas" onClick={closeMenu}>Valores</a>
+  
+  <a href="#contact" onClick={closeMenu}>Contacto</a>
         <a href="#contact" className="mobile-btn" onClick={closeMenu}>
           Cotizar
         </a>

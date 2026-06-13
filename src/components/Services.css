@@ -7,17 +7,18 @@
 
 .services-container {
   width: 90%;
-  max-width: 1360px;
+  max-width: 1420px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: minmax(360px, 0.95fr) minmax(0, 1.45fr);
-  gap: 56px;
+  grid-template-columns: minmax(430px, 0.9fr) minmax(0, 1.55fr);
+  gap: 64px;
   align-items: center;
 }
 
 .services-left {
-  max-width: 500px;
-  justify-self: start;
+  max-width: 540px;
+  justify-self: center;
+  padding-left: 28px;
 }
 
 .services-eyebrow {
@@ -27,17 +28,17 @@
   font-weight: 800;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  margin-bottom: 16px;
+  margin-bottom: 18px;
 }
 
 .services-title {
-  margin: 0 0 20px;
+  margin: 0 0 24px;
   color: #ffffff;
-  font-size: clamp(2.35rem, 4.4vw, 4.2rem);
+  font-size: clamp(2.5rem, 4.2vw, 4.1rem);
   font-weight: 800;
-  line-height: 0.98;
+  line-height: 1.02;
   letter-spacing: -0.05em;
-  max-width: 9ch;
+  max-width: 11.5ch;
   text-wrap: balance;
 }
 
@@ -45,8 +46,8 @@
   margin: 0;
   color: #b6bec9;
   font-size: 1.08rem;
-  line-height: 1.75;
-  max-width: 34ch;
+  line-height: 1.8;
+  max-width: 39ch;
 }
 
 .services-right {
@@ -267,21 +268,22 @@
 
 @media (max-width: 1200px) {
   .services-container {
-    grid-template-columns: minmax(300px, 0.9fr) minmax(0, 1.4fr);
-    gap: 40px;
+    grid-template-columns: minmax(330px, 0.9fr) minmax(0, 1.4fr);
+    gap: 44px;
   }
 
   .services-left {
-    max-width: 430px;
+    max-width: 470px;
+    padding-left: 10px;
   }
 
   .services-title {
-    font-size: clamp(2.1rem, 4vw, 3.5rem);
-    max-width: 10ch;
+    font-size: clamp(2.2rem, 4vw, 3.5rem);
+    max-width: 12ch;
   }
 
   .services-text {
-    max-width: 32ch;
+    max-width: 36ch;
   }
 }
 
@@ -292,20 +294,22 @@
 
   .services-container {
     grid-template-columns: 1fr;
-    gap: 34px;
+    gap: 38px;
   }
 
   .services-left {
-    max-width: 100%;
+    max-width: 760px;
+    justify-self: start;
+    padding-left: 0;
   }
 
   .services-title {
-    max-width: 12ch;
-    font-size: clamp(2rem, 5vw, 3.2rem);
+    max-width: 16ch;
+    font-size: clamp(2.2rem, 5vw, 3.2rem);
   }
 
   .services-text {
-    max-width: 52ch;
+    max-width: 58ch;
   }
 
   .service-card {
@@ -320,14 +324,14 @@
   }
 
   .services-title {
-    font-size: 2.2rem;
-    line-height: 1.02;
-    max-width: 12ch;
+    font-size: 2.3rem;
+    line-height: 1.04;
+    max-width: 14ch;
   }
 
   .services-text {
     font-size: 1rem;
-    max-width: 38ch;
+    max-width: 40ch;
     line-height: 1.7;
   }
 
@@ -391,13 +395,13 @@
   }
 
   .services-title {
-    font-size: 1.95rem;
-    max-width: 13ch;
+    font-size: 2rem;
+    max-width: 14ch;
   }
 
   .services-text {
     font-size: 0.96rem;
-    max-width: 32ch;
+    max-width: 34ch;
   }
 
   .service-card {

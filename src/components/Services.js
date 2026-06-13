@@ -19,9 +19,10 @@ function Services() {
     {
       title: 'Automatización y Gestión',
       subtitle: [
-        'Automatización de inventarios en Excel (macros)',
+        'Automatización de inventarios y puntos de venta',
         'Planeación y organización de procesos',
-        'Diseño de presentaciones profesionales'
+        'Diseño de presentaciones profesionales',
+        'Sistema de tickets'
       ],
       image: serviceImg2
     },
@@ -125,7 +126,7 @@ function Services() {
           <span className="services-eyebrow">Nuestros servicios</span>
 
           <h2 className="services-title">
-            Soluciones ágiles, eficientes y de alta calidad.
+            Soluciones eficientes y de alta calidad.
           </h2>
 
           <p className="services-text">

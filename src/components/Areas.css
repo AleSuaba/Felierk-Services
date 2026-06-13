@@ -30,7 +30,7 @@
 .areas-title {
   margin: 0 0 14px;
   color: #ffffff;
-  font-size: clamp(2rem, 4vw, 3rem);
+  font-size: clamp(2rem, 4vw, 2.5rem);
   font-weight: 800;
   line-height: 1.08;
   letter-spacing: -0.04em;

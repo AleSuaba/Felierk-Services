@@ -38,7 +38,7 @@ function Areas() {
   ];
 
   return (
-    <section className="areas-section" id="values">
+    <section className="areas-section" id="areas">
       <div className="areas-container">
         <div className="areas-top reveal reveal-1">
           <span className="areas-eyebrow">Nuestros valores</span>
